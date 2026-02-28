@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>PechaKucha: Innovación en Pedagogía</title>
+    <style>
+        body, html { margin: 0; padding: 0; width: 100vw; height: 100vh; background-color: #050505; color: white; font-family: 'Segoe UI', Roboto, Helvetica, sans-serif; overflow: hidden; display: flex; flex-direction: column; }
+        
+        /* Contenedor principal de medios */
+        #slide-container { position: relative; flex-grow: 1; display: flex; justify-content: center; align-items: center; width: 100%; height: 100%; }
+        .slide-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; opacity: 0.3; } 
+        
+        /* Capa de Texto (Portada y Cierre) */
+        .text-overlay { position: absolute; z-index: 2; text-align: center; max-width: 900px; padding: 20px; display: flex; flex-direction: column; align-items: center; background: rgba(0,0,0,0.6); border-radius: 15px; box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5); }
+        .text-overlay h2 { font-size: 1.4rem; font-weight: 400; color: #ff9900; margin: 10px 0 5px 0; }
+        .text-overlay h3 { font-size: 1.1rem; font-weight: 300; color: #cccccc; margin-bottom: 25px; }
+        .text-overlay h1 { font-size: 2.8rem; margin-bottom: 25px; line-height: 1.2; text-shadow: 2px 2px 10px rgba(0,0,0,0.8); }
+        .text-overlay p { font-size: 1.1rem; font-weight: 300; line-height: 1.5; margin: 0; color: #e0e0e0; }
+        .text-overlay img.logo { max-width: 220px; margin-bottom: 15px; background: white; padding: 10px; border-radius: 8px; }
+
+        /* Controles y Progreso */
+        #progress-bar { height: 6px; background-color: #ff9900; width: 0%; transition: width 20s linear; z-index: 10; }
+        #controls { position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); z-index: 10; }
+        button { padding: 15px 30px; font-size: 18px; font-weight: bold; cursor: pointer; background: #ff9900; color: #000; border: none; border-radius: 8px; transition: background 0.3s; }
+        button:hover { background: #e68a00; }
+    </style>
+</head>
+<body>
+
+    <div id="slide-container">
+        <img class="slide-bg" id="current-slide" src="http://googleusercontent.com/image_generation_content/0" alt="Fondo">
+        
+        <div class="text-overlay" id="text-layer">
+            <img class="logo" src="https://www.elempleo.com/cr/sitio-empresarial/CompanySites/universidad-castro-carazo/resources/images/logo-social.png" alt="Universidad Castro Carazo">
+            <h2>Licenciatura en Ciencias de la Educación con énfasis en Docencia</h2>
+            <h3>LD5013 Introducción a la Pedagogía | Docente: Carmen Amelia Ulate Q.</h3>
+            
+            <h1>El Aprendizaje Basado en la Creación de Videojuegos como Motor de Evaluación Formativa</h1>
+            
+            <p><strong>Elaborado por:</strong> Daniel Tijerino Cerón<br>28 de febrero de 2026</p>
+        </div>
+    </div>
+    
+    <div id="progress-bar"></div>
+
+    <div id="controls">
+        <button id="start-btn">Iniciar PechaKucha</button>
+    </div>
+
+    <audio id="audio-player"></audio>
+
+<script>
+    const totalSlides = 20;
+    const slideDuration = 20000; 
+    let currentSlideIndex = 1;
+    let timer;
+
+    const imgElement = document.getElementById('current-slide');
+    const textLayer = document.getElementById('text-layer');
+    const audioPlayer = document.getElementById('audio-player');
+    const startBtn = document.getElementById('start-btn');
+    const progressBar = document.getElementById('progress-bar');
+    const controls = document.getElementById('controls');
+
+    function playSlide(index) {
+        if (index > totalSlides) {
+            // Configuración de la diapositiva de Cierre (Slide 21)
+            imgElement.src = "http://googleusercontent.com/image_generation_content/0"; 
+            imgElement.style.opacity = "0.3";
+            textLayer.style.display = "flex";
+            textLayer.innerHTML = `
+                <img class="logo" src="https://www.elempleo.com/cr/sitio-empresarial/CompanySites/universidad-castro-carazo/resources/images/logo-social.png" alt="Universidad Castro Carazo">
+                <h1>Gracias por su atención</h1>
+                <p style="font-size: 1.5rem; color: #ff9900; margin-top: 10px;">La innovación es mentalidad, no solo tecnología.</p>
+                <p style="margin-top: 20px;">Daniel Tijerino Cerón</p>
+            `;
+            progressBar.style.width = "100%";
+            return;
+        }
+
+        // Transición a las diapositivas de contenido (1-20)
+        textLayer.style.display = "none"; 
+        imgElement.style.opacity = "1";   
+        imgElement.src = `img/slide${index}.png`;
+        audioPlayer.src = `audio/slide${index}.mp3`;
+        audioPlayer.play();
+
+        progressBar.style.transition = 'none';
+        progressBar.style.width = '0%';
+        setTimeout(() => {
+            progressBar.style.transition = 'width 20s linear';
+            progressBar.style.width = '100%';
+        }, 50);
+
+        timer = setTimeout(() => {
+            currentSlideIndex++;
+            playSlide(currentSlideIndex);
+        }, slideDuration);
+    }
+
+    startBtn.addEventListener('click', () => {
+        controls.style.display = 'none'; 
+        playSlide(currentSlideIndex);
+    });
+</script>
+</body>
+</html>
